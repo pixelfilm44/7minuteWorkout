@@ -115,12 +115,18 @@
   .ctl.primary svg { width: 34px; height: 34px; }
   button:focus-visible, select:focus-visible { outline: 3px solid color-mix(in srgb, var(--phase) 60%, transparent); outline-offset: 2px; }
 
-  .progress { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin: 18px 0 8px; }
+  .progress { display: grid; grid-template-columns: repeat(var(--n, 12), 1fr); gap: 4px; margin: 18px 0 8px; }
   .seg { height: 6px; border-radius: 3px; background: var(--track); }
   .seg.done { background: color-mix(in srgb, var(--phase) 45%, var(--track)); }
   .seg.now { background: var(--phase); }
   .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 
+  .switcher { display: flex; gap: 4px; padding: 4px; margin-bottom: 12px; background: var(--track); border-radius: 14px; }
+  .switcher button {
+    flex: 1; font: inherit; font-size: 14px; font-weight: 600; padding: 8px 10px; border: none; border-radius: 10px;
+    background: none; color: var(--muted); cursor: pointer;
+  }
+  .switcher button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
   .restart { margin-top: 14px; background: none; border: none; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
   details { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 18px; }
@@ -149,18 +155,20 @@
   .btn.solid { background: var(--prep); color: #fff; border-color: transparent; }
   .tts-status { font-size: 13px; color: var(--muted); text-align: center; margin: -4px 0 10px; }
   .row[hidden] { display: none; }
+  p.row { margin: 0; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
 </head>
 <body data-phase="idle">
 <div class="wrap">
   <header>
-    <h1>7 Minute Workout</h1>
+    <h1 id="title">7 Minute Workout</h1>
     <button class="icon-btn" id="settingsBtn" aria-label="Settings">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     </button>
   </header>
   <div class="tts-status" id="ttsStatus" role="status" hidden></div>
+  <div class="switcher" id="switcher" role="group" aria-label="Workout"></div>
 
   <main class="card">
     <span class="pill" id="pill">Ready</span>
@@ -209,22 +217,22 @@
 
   <footer>
     Space to start/pause · ← → to go back/skip<br>
-    Check with a doctor before starting a high-intensity routine. Based on the
-    <a href="https://well.blogs.nytimes.com/2013/05/09/the-scientific-7-minute-workout/" target="_blank" rel="noopener">original 2013 circuit</a>.
+    <span id="source"></span>
   </footer>
 </div>
 
 <dialog id="settings">
   <form method="dialog">
     <h2>Settings</h2>
-    <div class="row"><label for="sRest">Rest between moves</label>
+    <div class="row timing"><label for="sRest">Rest between moves</label>
       <select id="sRest"><option value="5">5 sec</option><option value="10">10 sec</option><option value="15">15 sec</option><option value="20">20 sec</option></select></div>
-    <div class="row"><label for="sWork">Work per move</label>
+    <div class="row timing"><label for="sWork">Work per move</label>
       <select id="sWork"><option value="20">20 sec</option><option value="30">30 sec</option><option value="45">45 sec</option></select></div>
-    <div class="row"><label for="sRounds">Rounds<small>Repeat the full circuit</small></label>
+    <div class="row timing"><label for="sRounds">Rounds<small>Repeat the full circuit</small></label>
       <select id="sRounds"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>
-    <div class="row"><label for="sBreak">Break between rounds</label>
+    <div class="row timing"><label for="sBreak">Break between rounds</label>
       <select id="sBreak"><option value="30">30 sec</option><option value="60">1 min</option><option value="90">1.5 min</option><option value="120">2 min</option></select></div>
+    <p class="row" id="fixedNote" hidden><small>Timing for this workout is set by the routine: 1-minute holds with 30 seconds of rest.</small></p>
     <div class="row"><label for="sVoice">Voice narration</label><input type="checkbox" id="sVoice"></div>
     <div class="row"><label for="sEngine">Narrator<small>Natural voice is a free AI model that runs on your device (~90 MB, downloaded once)</small></label>
       <select id="sEngine"><option value="kokoro">Natural (Kokoro)</option><option value="browser">Browser voice</option></select></div>
@@ -276,7 +284,28 @@ self.onmessage = async (e) => {
 </script>
 <script>
 (() => {
-  const EXERCISES = [
+  const WORKOUTS = {
+    classic: {
+      label: "7-min classic", title: "7 Minute Workout",
+      source: `Check with a doctor before starting a high-intensity routine. Based on the
+        <a href="https://well.blogs.nytimes.com/2013/05/09/the-scientific-7-minute-workout/" target="_blank" rel="noopener">original 2013 circuit</a>.`,
+      exercises: null, // filled below
+    },
+    isometric: {
+      label: "4-min isometric", title: "4 Minute Isometric",
+      // Fixed timing from the routine: 1-minute holds, 30 seconds of rest, one round.
+      fixed: { work: 60, rest: 30, rounds: 1, brk: 60 },
+      source: `Never hold your breath during a hold. Check with a doctor first, especially if you have high blood pressure.
+        Routine from <a href="https://youtu.be/JFHnmGc9UbQ" target="_blank" rel="noopener">Dr. Mitch Rice's video</a>. Aim for 3–4 mornings a week.`,
+      exercises: [
+        { name: "Wall sit", cue: "Slide down the wall as if sitting in an invisible chair. Breathe steadily. Go higher if your knees need it.", area: "Lower body", gear: "Wall" },
+        { name: "Wall sit", cue: "One more minute. Breathe steadily. Rest briefly and get back in if you need to.", area: "Lower body", gear: "Wall" },
+        { name: "Handgrip squeeze", cue: "Squeeze a ball, gripper or rolled towel at 60–75% effort. Keep breathing. Switch hands at halfway.", area: "Forearms", gear: "Ball or towel", switchSides: true, switchCue: "Switch hands." },
+        { name: "Handgrip squeeze", cue: "Same again: 30 seconds each hand at a steady, firm grip. Don't hold your breath.", area: "Forearms", gear: "Ball or towel", switchSides: true, switchCue: "Switch hands." },
+      ],
+    },
+  };
+  WORKOUTS.classic.exercises = [
     { name: "Jumping jacks", cue: "Feet wide, arms overhead. Keep a quick, steady rhythm.", area: "Total body" },
     { name: "Wall sit", cue: "Back flat against the wall, knees bent to 90 degrees. Hold.", area: "Lower body", gear: "Wall" },
     { name: "Push-ups", cue: "Straight line from head to heels. Lower your chest toward the floor.", area: "Upper body" },
@@ -290,12 +319,15 @@ self.onmessage = async (e) => {
     { name: "Push-ups with rotation", cue: "Push up, then rotate into a side T with one arm high. Alternate sides.", area: "Upper body" },
     { name: "Side plank", cue: "Stack your feet and lift your hips. Switch sides at halfway.", area: "Core", switchSides: true },
   ];
+  let W = WORKOUTS.classic, EXERCISES = W.exercises;
 
   // ---------- Settings ----------
-  const DEFAULTS = { rest: 10, work: 30, rounds: 1, brk: 60, voice: true, voiceName: "", beep: true, engine: "kokoro", kVoice: "af_heart" };
+  const DEFAULTS = { rest: 10, work: 30, rounds: 1, brk: 60, voice: true, voiceName: "", beep: true, engine: "kokoro", kVoice: "af_heart", workout: "classic" };
   let S = { ...DEFAULTS };
   try { Object.assign(S, JSON.parse(localStorage.getItem("7mw-settings") || "{}")); } catch {}
   const save = () => { try { localStorage.setItem("7mw-settings", JSON.stringify(S)); } catch {} };
+  // Effective timing: the workout's own fixed timing, or the user's settings.
+  const T = () => W.fixed || S;
 
   // ---------- Elements ----------
   const $ = (id) => document.getElementById(id);
@@ -308,12 +340,30 @@ self.onmessage = async (e) => {
   const CIRC = 2 * Math.PI * 52;
   el.bar.style.strokeDasharray = CIRC;
 
-  EXERCISES.forEach(() => el.progress.appendChild(Object.assign(document.createElement("div"), { className: "seg" })));
-  EXERCISES.forEach((ex) => {
-    const li = document.createElement("li");
-    li.innerHTML = `<span>${ex.name}<small>${ex.area}${ex.gear ? " · " + ex.gear : ""}</small></span>`;
-    el.list.appendChild(li);
-  });
+  function setupWorkout() {
+    W = WORKOUTS[S.workout] || WORKOUTS.classic; EXERCISES = W.exercises;
+    $("title").textContent = W.title;
+    $("source").innerHTML = W.source;
+    el.progress.style.setProperty("--n", EXERCISES.length);
+    el.progress.innerHTML = ""; el.list.innerHTML = "";
+    EXERCISES.forEach(() => el.progress.appendChild(Object.assign(document.createElement("div"), { className: "seg" })));
+    EXERCISES.forEach((ex) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span>${ex.name}<small>${ex.area}${ex.gear ? " · " + ex.gear : ""}</small></span>`;
+      el.list.appendChild(li);
+    });
+    [...$("switcher").children].forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === S.workout)));
+  }
+  for (const [id, w] of Object.entries(WORKOUTS)) {
+    const b = Object.assign(document.createElement("button"), { type: "button", textContent: w.label });
+    b.dataset.id = id;
+    b.onclick = () => {
+      if (S.workout === id) return;
+      S.workout = id; save(); reset(); setupWorkout(); renderIdle(); prepareNarration();
+    };
+    $("switcher").appendChild(b);
+  }
+  setupWorkout();
 
   // ---------- Audio context (shared by beeps + Kokoro) ----------
   let actx;
@@ -458,8 +508,8 @@ self.onmessage = async (e) => {
   };
   function allPhrases() {
     const list = ["Three.", "Two.", "One.", "Go!", "Halfway.", "Ten seconds.", "Switch sides.", P.prep(EXERCISES[0])];
-    EXERCISES.forEach((ex, i) => { if (i > 0) list.push(P.rest(ex, S.rest)); });
-    for (let r = 2; r <= S.rounds; r++) list.push(P.brk(r, EXERCISES[0]));
+    EXERCISES.forEach((ex, i) => { if (i > 0) list.push(P.rest(ex, T().rest)); if (ex.switchCue) list.push(ex.switchCue); });
+    for (let r = 2; r <= T().rounds; r++) list.push(P.brk(r, EXERCISES[0]));
     list.push("Workout complete. Great job!", "Paused.", "Resume.");
     EXERCISES.forEach((ex) => list.push(P.jump(ex)));
     return list;
@@ -529,12 +579,13 @@ self.onmessage = async (e) => {
   let phases = [];
   function build() {
     phases = [{ type: "prep", ex: 0, round: 1, dur: PREP }];
-    for (let r = 1; r <= S.rounds; r++) {
+    const t = T();
+    for (let r = 1; r <= t.rounds; r++) {
       EXERCISES.forEach((_, i) => {
-        phases.push({ type: "work", ex: i, round: r, dur: S.work });
+        phases.push({ type: "work", ex: i, round: r, dur: t.work });
         const last = i === EXERCISES.length - 1;
-        if (!last) phases.push({ type: "rest", ex: i + 1, round: r, dur: S.rest });
-        else if (r < S.rounds) phases.push({ type: "break", ex: 0, round: r + 1, dur: S.brk });
+        if (!last) phases.push({ type: "rest", ex: i + 1, round: r, dur: t.rest });
+        else if (r < t.rounds) phases.push({ type: "break", ex: 0, round: r + 1, dur: t.brk });
       });
     }
   }
@@ -561,7 +612,7 @@ self.onmessage = async (e) => {
     if (s <= 3 && s >= 1) { speak(P.nums[s], { interrupt: true }); beep(660); return; }
     if (p.type === "work") {
       const half = Math.ceil(p.dur / 2);
-      if (s === half && p.dur >= 20) speak(EXERCISES[p.ex].switchSides ? "Switch sides." : "Halfway.");
+      if (s === half && p.dur >= 20) { const ex = EXERCISES[p.ex]; speak(ex.switchSides ? ex.switchCue || "Switch sides." : "Halfway."); }
       else if (s === 10 && p.dur > 20) speak("Ten seconds.");
     } else if (p.type === "break" && s === 10) speak("Ten seconds.");
   }
@@ -606,7 +657,8 @@ self.onmessage = async (e) => {
     keepAwake(false);
     el.pill.textContent = "Done";
     el.name.textContent = "Workout complete";
-    el.cue.textContent = `${S.rounds} round${S.rounds > 1 ? "s" : ""} · ${EXERCISES.length * S.rounds} exercises. Nice work.`;
+    const t = T();
+    el.cue.textContent = `${t.rounds} round${t.rounds > 1 ? "s" : ""} · ${EXERCISES.length * t.rounds} exercises. Nice work.`;
     el.tags.innerHTML = ""; el.num.textContent = "✓"; el.bar.style.strokeDashoffset = 0;
     el.next.textContent = ""; el.metaLeft.textContent = "All done"; el.metaRight.textContent = "";
     [...el.progress.children].forEach((d) => (d.className = "seg done"));
@@ -642,11 +694,12 @@ self.onmessage = async (e) => {
     el.name.textContent = ex.name;
     el.cue.textContent = "Press start. You'll get a 10-second countdown before the first move.";
     setTags(ex);
-    el.num.textContent = S.work; el.bar.style.strokeDashoffset = 0;
-    const total = PREP + EXERCISES.length * S.work * S.rounds + (EXERCISES.length - 1) * S.rest * S.rounds + (S.rounds - 1) * S.brk;
+    const t = T();
+    el.num.textContent = t.work; el.bar.style.strokeDashoffset = 0;
+    const total = PREP + EXERCISES.length * t.work * t.rounds + (EXERCISES.length - 1) * t.rest * t.rounds + (t.rounds - 1) * t.brk;
     el.next.innerHTML = `Total time <b>${fmt(total)}</b>`;
-    el.metaLeft.textContent = `12 exercises${S.rounds > 1 ? ` × ${S.rounds} rounds` : ""}`;
-    el.metaRight.textContent = `${S.work}s on · ${S.rest}s rest`;
+    el.metaLeft.textContent = `${EXERCISES.length} exercises${t.rounds > 1 ? ` × ${t.rounds} rounds` : ""}`;
+    el.metaRight.textContent = `${t.work}s on · ${t.rest}s rest`;
     setSegs(0, -1); markList(-1); setPlayIcon(false);
     el.restart.hidden = true; el.prev.disabled = el.skip.disabled = true;
   }
@@ -670,12 +723,13 @@ self.onmessage = async (e) => {
     if (p.type === "work") {
       const nxt = phases.slice(idx + 1).find((q) => q.type === "work");
       el.next.innerHTML = nxt ? `Up next: <b>${EXERCISES[nxt.ex].name}</b>` : "Last one. Finish strong!";
-    } else el.next.innerHTML = p.type === "break" ? `Round <b>${p.round}</b> of ${S.rounds}` : "Get into position";
+    } else el.next.innerHTML = p.type === "break" ? `Round <b>${p.round}</b> of ${T().rounds}` : "Get into position";
 
     const doneCount = p.type === "work" ? p.ex : p.type === "rest" ? p.ex : 0;
     setSegs(doneCount, p.type === "work" ? p.ex : -1);
     markList(p.ex);
-    el.metaLeft.textContent = `Exercise ${p.ex + 1} of 12${S.rounds > 1 ? ` · Round ${p.round}/${S.rounds}` : ""}`;
+    const t = T();
+    el.metaLeft.textContent = `Exercise ${p.ex + 1} of ${EXERCISES.length}${t.rounds > 1 ? ` · Round ${p.round}/${t.rounds}` : ""}`;
     el.metaRight.textContent = `${fmt(totalLeft())} left`;
 
     setPlayIcon(running);
@@ -716,6 +770,8 @@ self.onmessage = async (e) => {
     for (const [id, k] of Object.entries(fields)) $(id).value = S[k];
     $("sVoice").checked = S.voice; $("sBeep").checked = S.beep;
     syncVoiceRows();
+    document.querySelectorAll(".row.timing").forEach((r) => (r.hidden = !!W.fixed));
+    $("fixedNote").hidden = !W.fixed;
     el.dlg.showModal();
   };
   function readSettings() {
@@ -726,7 +782,7 @@ self.onmessage = async (e) => {
   el.dlg.addEventListener("close", () => {
     const timingChanged = ["rest", "work", "rounds", "brk"].some((k) => Number($(Object.keys(fields).find((id) => fields[id] === k)).value) !== S[k]);
     readSettings();
-    if (timingChanged && started) { reset(); }
+    if (timingChanged && started && !W.fixed) { reset(); }
     else if (!started) renderIdle();
     prepareNarration();
   });

@@ -1,6 +1,6 @@
 // Offline support for the installed app.
 // Bump VERSION whenever index.html (or anything in SHELL) changes.
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL_CACHE = `7mw-shell-${VERSION}`;
 const LIB_CACHE = "7mw-libs"; // versioned CDN files (kokoro-js and its deps) never change
 const SHELL = [
