@@ -21,8 +21,10 @@
 		AD6B0338C50C17AAA052F420 /* BarcodeScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C0D0D837A1A4EB7F9FB528 /* BarcodeScanView.swift */; };
 		B300EE139273C8997FABEACC /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 032DC70C502ABFD8BAB79F5C /* Keychain.swift */; };
 		B7090F256F8ED3ED0FB89B47 /* Speaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 633C12B4692ABB4BA9CF33E4 /* Speaker.swift */; };
+		BADAE9E5C2D28BE3DB97E9CB /* StressModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF6105CC23E219F0B2916FFE /* StressModel.swift */; };
 		C696FDA733054FB98F12F7ED /* TrendsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A05D63C16D46E16417C6D73 /* TrendsView.swift */; };
 		CE5E1A940FD0C390BCDB4D77 /* WorkoutDefs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89D2705A8F80849A55EC8E83 /* WorkoutDefs.swift */; };
+		D6F74E7BFCC7B1BF214967E8 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D8D223C2DB42BA1A0E59083 /* TodayView.swift */; };
 		DD13B515B571E5A36E5D656A /* PhotoMealView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C1EEACD9360B1B3006D8037 /* PhotoMealView.swift */; };
 		DD199DE5806B43C6E62DE544 /* DiaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 767E207DBA241356330353FA /* DiaryView.swift */; };
 		E24508A46F911361DFBA0D07 /* AddFoodView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0E0F6E40BA2DD0427C75E7D /* AddFoodView.swift */; };
@@ -35,7 +37,7 @@
 		032DC70C502ABFD8BAB79F5C /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
 		03D5106520E7550A534427C7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		0FE1CC12F4903045D66FEBA7 /* WorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutView.swift; sourceTree = "<group>"; };
-		2523D99B71BB4C82144B81F7 /* SevenMinute.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SevenMinute.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2523D99B71BB4C82144B81F7 /* SevenMinute.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SevenMinute.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		32A68DF31D29FDF16B1BE459 /* QuickAddView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAddView.swift; sourceTree = "<group>"; };
 		45F772ECF3F7D65E0BB9C53A /* FoodLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodLogger.swift; sourceTree = "<group>"; };
 		4F5C006D532686A35EA3172A /* SevenMinute.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SevenMinute.entitlements; sourceTree = "<group>"; };
@@ -48,6 +50,7 @@
 		89D2705A8F80849A55EC8E83 /* WorkoutDefs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutDefs.swift; sourceTree = "<group>"; };
 		8C1EEACD9360B1B3006D8037 /* PhotoMealView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMealView.swift; sourceTree = "<group>"; };
 		8C398B44C865FFFE01BBE42B /* OpenFoodFacts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenFoodFacts.swift; sourceTree = "<group>"; };
+		8D8D223C2DB42BA1A0E59083 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
 		929AC60D6F536D32C94478C6 /* FoodDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodDetailView.swift; sourceTree = "<group>"; };
 		A5196ED485B4105F8299924B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B3D16B2E316EF2E08FC2594B /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
@@ -55,6 +58,7 @@
 		E1FE2B2145DCDFB0AE8916DD /* HealthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthStore.swift; sourceTree = "<group>"; };
 		EB5C9CBC080A3F024159A538 /* SevenMinuteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SevenMinuteApp.swift; sourceTree = "<group>"; };
 		EDC3B0BA27DEE91DC1AD3375 /* MealAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealAnalyzer.swift; sourceTree = "<group>"; };
+		EF6105CC23E219F0B2916FFE /* StressModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressModel.swift; sourceTree = "<group>"; };
 		F0E0F6E40BA2DD0427C75E7D /* AddFoodView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddFoodView.swift; sourceTree = "<group>"; };
 		F3C0D0D837A1A4EB7F9FB528 /* BarcodeScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScanView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -80,6 +84,7 @@
 				87A42A898403BCB0BA230BA5 /* Profile */,
 				370E11A47D52FCDDEA8EC717 /* Services */,
 				8650FA1B1A4A375A747E05DA /* Shared */,
+				B7E4A5BEEA220DD423BB72D1 /* Today */,
 				8C45D7BC5998DDFAB9575108 /* Trends */,
 				BB7FD8B55DE9AC37291DD04A /* Workout */,
 			);
@@ -94,6 +99,7 @@
 				032DC70C502ABFD8BAB79F5C /* Keychain.swift */,
 				EDC3B0BA27DEE91DC1AD3375 /* MealAnalyzer.swift */,
 				8C398B44C865FFFE01BBE42B /* OpenFoodFacts.swift */,
+				EF6105CC23E219F0B2916FFE /* StressModel.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -150,6 +156,14 @@
 				EB5C9CBC080A3F024159A538 /* SevenMinuteApp.swift */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		B7E4A5BEEA220DD423BB72D1 /* Today */ = {
+			isa = PBXGroup;
+			children = (
+				8D8D223C2DB42BA1A0E59083 /* TodayView.swift */,
+			);
+			path = Today;
 			sourceTree = "<group>";
 		};
 		BB7FD8B55DE9AC37291DD04A /* Workout */ = {
@@ -258,6 +272,8 @@
 				E984D030EEAD746EF9249E9E /* QuickAddView.swift in Sources */,
 				E509FE110A7A6E5C327DA7C2 /* SevenMinuteApp.swift in Sources */,
 				B7090F256F8ED3ED0FB89B47 /* Speaker.swift in Sources */,
+				BADAE9E5C2D28BE3DB97E9CB /* StressModel.swift in Sources */,
+				D6F74E7BFCC7B1BF214967E8 /* TodayView.swift in Sources */,
 				C696FDA733054FB98F12F7ED /* TrendsView.swift in Sources */,
 				CE5E1A940FD0C390BCDB4D77 /* WorkoutDefs.swift in Sources */,
 				58A235674962A1D2C6E89C2B /* WorkoutEngine.swift in Sources */,
@@ -341,7 +357,6 @@
 				CODE_SIGN_ENTITLEMENTS = SevenMinute/SevenMinute.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 6J6976TDAN;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = SevenMinute/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -420,7 +435,6 @@
 				CODE_SIGN_ENTITLEMENTS = SevenMinute/SevenMinute.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 6J6976TDAN;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = SevenMinute/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (

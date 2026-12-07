@@ -13,6 +13,8 @@ struct TrendsView: View {
     @Query private var workouts: [WorkoutLog]
     @Query(sort: \WeightEntry.date) private var weights: [WeightEntry]
     @State private var streak = 0
+    /// The last 30 days of stress and energy, oldest first.
+    @State private var stressDays: [DailyStress] = []
 
     init() {
         let start = Date.now.startOfDay.adding(days: -29)
@@ -51,12 +53,18 @@ struct TrendsView: View {
                     statTiles
                     caloriesCard
                     macrosCard
+                    if !shownStress.isEmpty {
+                        stressCard
+                        energyCard
+                    }
                     weightCard
                 }
                 .padding()
             }
             .navigationTitle("Trends")
             .task(id: entries.count + workouts.count) { streak = computeStreak() }
+            .task { await loadStress() }
+            .refreshable { await loadStress() }
             .sheet(isPresented: $showWeight) { LogWeightView() }
         }
     }
@@ -165,6 +173,98 @@ struct TrendsView: View {
                 Text(weights.isEmpty ? "Log your weight to see your trend." : "Current: \(Units.weight(weights.last!.kg, units)). Log again to see a trend.")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
+        }
+    }
+
+    // MARK: Stress and energy
+
+    private var shownStress: [DailyStress] {
+        let days = stressDays.suffix(range)
+        return days.contains { !$0.windows.isEmpty } ? Array(days) : []
+    }
+
+    private func loadStress() async {
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "stressDemo") {
+            stressDays = DailyStress.sampleDays(30)
+            return
+        }
+        #endif
+        stressDays = await health.stressHistory(days: 30)
+    }
+
+    private var dayAxis: some AxisContent {
+        AxisMarks(values: .stride(by: .day, count: range == 7 ? 1 : 5)) { _ in
+            AxisValueLabel(format: range == 7 ? .dateTime.weekday(.narrow) : .dateTime.month(.defaultDigits).day())
+        }
+    }
+
+    private var stressCard: some View {
+        let days = shownStress
+        let averages = days.compactMap(\.average)
+        let overall = averages.isEmpty ? nil : averages.reduce(0, +) / Double(averages.count)
+        return Card {
+            HStack {
+                Text("Stress").font(.headline)
+                Spacer()
+                if let overall {
+                    let level = StressLevel(score: overall)
+                    Text("Avg \(Int(overall.rounded())) · \(level.title)")
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(level.color)
+                }
+            }
+            Chart {
+                ForEach(days, id: \.day) { d in
+                    if let avg = d.average {
+                        BarMark(x: .value("Day", d.day, unit: .day), y: .value("Stress", avg))
+                            .foregroundStyle(StressLevel(score: avg).color)
+                            .cornerRadius(4)
+                    }
+                }
+                RuleMark(y: .value("Calm", 25))
+                    .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                    .foregroundStyle(.secondary)
+            }
+            .chartYScale(domain: 0...100)
+            .chartYAxis { AxisMarks(position: .leading, values: [0, 25, 50, 75, 100]) }
+            .chartXAxis { dayAxis }
+            .frame(height: 190)
+            HStack(spacing: 12) {
+                ForEach(StressLevel.allCases, id: \.self) { level in
+                    HStack(spacing: 4) {
+                        Circle().fill(level.color).frame(width: 8, height: 8)
+                        Text(level.title).font(.caption2).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            Text("Each bar is the day's average stress while you were still. The dashed line at 25 is your calm baseline.").font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
+    private var energyCard: some View {
+        let days = shownStress
+        let mornings = days.map(\.energy.start)
+        let avgMorning = mornings.reduce(0, +) / Double(max(1, mornings.count))
+        return Card {
+            HStack {
+                Text("Energy").font(.headline)
+                Spacer()
+                Text("Avg morning \(Int(avgMorning.rounded()))")
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(EnergyLevel(value: avgMorning).color)
+            }
+            Chart(days, id: \.day) { d in
+                BarMark(x: .value("Day", d.day, unit: .day),
+                        yStart: .value("Low", d.energy.lowest), yEnd: .value("Morning", d.energy.start))
+                    .foregroundStyle(LinearGradient(colors: [EnergyLevel(value: d.energy.lowest).color, EnergyLevel(value: d.energy.start).color],
+                                                    startPoint: .bottom, endPoint: .top))
+                    .cornerRadius(4)
+            }
+            .chartYScale(domain: 0...100)
+            .chartYAxis { AxisMarks(position: .leading, values: [0, 25, 50, 75, 100]) }
+            .chartXAxis { dayAxis }
+            .frame(height: 190)
+            Text("Each bar runs from your energy on waking down to the day's low. Higher tops mean better sleep and recovery.")
+                .font(.caption).foregroundStyle(.secondary)
         }
     }
 

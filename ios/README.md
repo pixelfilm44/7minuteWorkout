@@ -1,6 +1,6 @@
-# 7 Minute — iOS app
+# Total Fit — iOS app
 
-A native SwiftUI version of the web workout timer, with a Nutrition tab for meals, barcode scanning, Claude meal-photo estimates, Apple Health sync and trends.
+Total Fit (formerly 7 Minute) is a native SwiftUI version of the web workout timer, with a Nutrition tab for meals, barcode scanning, Claude meal-photo estimates, Apple Health sync and trends.
 
 ## Run it on your iPhone
 
@@ -26,9 +26,10 @@ cd ios && xcodegen generate
 | `App/` | App entry point and tabs |
 | `Workout/` | Timer engine, narration (AVSpeechSynthesizer), workout screen |
 | `Nutrition/` | Diary, add-food flow, barcode scanner, meal photo, quick add |
-| `Trends/` | Calorie, macro and weight charts, streak |
+| `Today/` | Daily stats, a 0–100 stress score from Apple Watch heart rate and HRV against your 60-day baseline, and an energy level from sleep, recovery, stress and activity |
+| `Trends/` | Calorie, macro, stress, energy and weight charts, streak |
 | `Profile/` | Body stats, goals, Apple Health and API key settings, onboarding |
-| `Services/` | Apple Health, Open Food Facts, Claude meal analysis, Keychain |
+| `Services/` | Apple Health, stress score math, Open Food Facts, Claude meal analysis, Keychain |
 | `Models/` | SwiftData records, profile and calorie/macro math |
 
 ## Data sources

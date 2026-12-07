@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>7 Minute</string>
+	<string>Total Fit</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -23,7 +23,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Scan food barcodes and photograph meals to estimate their nutrition.</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Read your weight, height and active calories to set and adjust your daily nutrition goals.</string>
+	<string>Read your weight, height and active calories to set your nutrition goals, and your heart rate, HRV, steps, sleep and workouts to calculate your daily stress score.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Save your workouts, meals, water and weight to Apple Health.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>

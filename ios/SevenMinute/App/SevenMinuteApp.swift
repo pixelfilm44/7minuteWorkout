@@ -25,6 +25,7 @@ struct RootView: View {
         TabView(selection: $tab) {
             Tab("Workout", systemImage: "figure.run", value: 0) { WorkoutView() }
             Tab("Nutrition", systemImage: "fork.knife", value: 1) { DiaryView() }
+            Tab("Today", systemImage: "waveform.path.ecg", value: 4) { TodayView() }
             Tab("Trends", systemImage: "chart.bar.xaxis", value: 2) { TrendsView() }
             Tab("Profile", systemImage: "person.crop.circle", value: 3) { ProfileView() }
         }

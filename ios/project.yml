@@ -18,13 +18,13 @@ targets:
     info:
       path: SevenMinute/Info.plist
       properties:
-        CFBundleDisplayName: "7 Minute"
+        CFBundleDisplayName: "Total Fit"
         UILaunchScreen: {}
         UIApplicationSupportsIndirectInputEvents: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIBackgroundModes: [audio]
         NSCameraUsageDescription: "Scan food barcodes and photograph meals to estimate their nutrition."
-        NSHealthShareUsageDescription: "Read your weight, height and active calories to set and adjust your daily nutrition goals."
+        NSHealthShareUsageDescription: "Read your weight, height and active calories to set your nutrition goals, and your heart rate, HRV, steps, sleep and workouts to calculate your daily stress score."
         NSHealthUpdateUsageDescription: "Save your workouts, meals, water and weight to Apple Health."
     entitlements:
       path: SevenMinute/SevenMinute.entitlements
