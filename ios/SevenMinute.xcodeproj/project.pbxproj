@@ -216,6 +216,7 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					C48BDCF09A926D7D93F68BA0 = {
+						DevelopmentTeam = 6J6976TDAN;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -357,6 +358,7 @@
 				CODE_SIGN_ENTITLEMENTS = SevenMinute/SevenMinute.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 6J6976TDAN;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = SevenMinute/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -435,6 +437,7 @@
 				CODE_SIGN_ENTITLEMENTS = SevenMinute/SevenMinute.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 6J6976TDAN;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = SevenMinute/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
