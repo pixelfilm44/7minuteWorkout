@@ -61,7 +61,7 @@ struct WorkoutView: View {
                 }
                 .padding()
             }
-            .navigationTitle(engine.workout.title)
+            .navigationTitle("Workouts")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Settings", systemImage: "slider.horizontal.3") { showSettings = true }
