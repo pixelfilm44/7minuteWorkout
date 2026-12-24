@@ -292,16 +292,18 @@ self.onmessage = async (e) => {
       exercises: null, // filled below
     },
     isometric: {
-      label: "4-min isometric", title: "4 Minute Isometric",
+      label: "Isometric", title: "Isometric Holds",
       // Fixed timing from the routine: 1-minute holds, 30 seconds of rest, one round.
       fixed: { work: 60, rest: 30, rounds: 1, brk: 60 },
       source: `Never hold your breath during a hold. Check with a doctor first, especially if you have high blood pressure.
-        Routine from <a href="https://youtu.be/JFHnmGc9UbQ" target="_blank" rel="noopener">Dr. Mitch Rice's video</a>. Aim for 3–4 mornings a week.`,
+        Wall sit and handgrip from <a href="https://youtu.be/JFHnmGc9UbQ" target="_blank" rel="noopener">Dr. Mitch Rice's video</a>, with planks added. Aim for 3–4 mornings a week.`,
       exercises: [
         { name: "Wall sit", cue: "Slide down the wall as if sitting in an invisible chair. Breathe steadily. Go higher if your knees need it.", area: "Lower body", gear: "Wall" },
         { name: "Wall sit", cue: "One more minute. Breathe steadily. Rest briefly and get back in if you need to.", area: "Lower body", gear: "Wall" },
         { name: "Handgrip squeeze", cue: "Squeeze a ball, gripper or rolled towel at 60–75% effort. Keep breathing. Switch hands at halfway.", area: "Forearms", gear: "Ball or towel", switchSides: true, switchCue: "Switch hands." },
         { name: "Handgrip squeeze", cue: "Same again: 30 seconds each hand at a steady, firm grip. Don't hold your breath.", area: "Forearms", gear: "Ball or towel", switchSides: true, switchCue: "Switch hands." },
+        { name: "Plank", cue: "Forearms down, elbows under your shoulders, a straight line from head to heels. Breathe steadily. Drop to your knees if you need to.", area: "Core" },
+        { name: "Plank", cue: "One more minute. Keep your hips level and keep breathing. Rest briefly and get back in if you need to.", area: "Core" },
       ],
     },
   };

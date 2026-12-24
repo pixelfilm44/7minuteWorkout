@@ -74,6 +74,7 @@ final class WorkoutEngine {
     func configure(workout: WorkoutDef, timing userTiming: Timing) {
         guard !started else { return }
         self.workout = workout
+        speaker.workoutID = workout.id
         self.timing = workout.fixed ?? userTiming
         finished = false
         remaining = Double(timing.work)

@@ -288,7 +288,7 @@ struct WorkoutSettingsView: View {
                 Section {
                     Toggle("Spoken cues", isOn: $voiceOn)
                     Picker("Voice", selection: $voiceID) {
-                        Text("Default").tag("")
+                        Text("Natural (\(workout.id == "classic" ? "Michael" : "Heart"))").tag("")
                         ForEach(voices, id: \.identifier) { v in
                             Text("\(v.name) (\(v.language))\(v.quality == .premium ? " ★★" : v.quality == .enhanced ? " ★" : "")")
                                 .tag(v.identifier)
@@ -296,7 +296,7 @@ struct WorkoutSettingsView: View {
                     }
                     .disabled(!voiceOn)
                     Button("Preview voice") {
-                        let s = Speaker(); s.voiceID = voiceID; s.activate(); s.say("Get ready. First up: jumping jacks.")
+                        let s = Speaker(); s.voiceID = voiceID; s.workoutID = workout.id; s.activate(); s.say("Get ready. First up: \(workout.exercises[0].name).")
                         previewSpeaker = s
                     }
                     .disabled(!voiceOn)
@@ -304,7 +304,7 @@ struct WorkoutSettingsView: View {
                 } header: {
                     Text("Sound")
                 } footer: {
-                    Text("For more natural voices, download Enhanced or Premium voices in Settings › Accessibility › Spoken Content › Voices.")
+                    Text("Natural voices are recorded on-device with Kokoro, one per workout. Or pick a system voice; download Enhanced or Premium voices in Settings › Accessibility › Spoken Content › Voices.")
                 }
             }
             .navigationTitle("Workout settings")

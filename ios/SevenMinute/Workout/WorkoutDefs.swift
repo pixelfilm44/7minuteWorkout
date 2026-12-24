@@ -55,8 +55,8 @@ extension WorkoutDef {
         workMET: 8.0)
 
     static let isometric = WorkoutDef(
-        id: "isometric", label: "4-min isometric", title: "4 Minute Isometric",
-        note: "Never hold your breath during a hold. Check with a doctor first, especially if you have high blood pressure. Routine from Dr. Mitch Rice's video. Aim for 3–4 mornings a week.",
+        id: "isometric", label: "Isometric", title: "Isometric Holds",
+        note: "Never hold your breath during a hold. Check with a doctor first, especially if you have high blood pressure. Wall sit and handgrip from Dr. Mitch Rice's video, with planks added. Aim for 3–4 mornings a week.",
         sourceURL: URL(string: "https://youtu.be/JFHnmGc9UbQ"),
         fixed: Timing(work: 60, rest: 30, rounds: 1, brk: 60),
         exercises: [
@@ -64,6 +64,8 @@ extension WorkoutDef {
             Exercise(name: "Wall sit", cue: "One more minute. Breathe steadily. Rest briefly and get back in if you need to.", area: "Lower body", gear: "Wall"),
             Exercise(name: "Handgrip squeeze", cue: "Squeeze a ball, gripper or rolled towel at 60–75% effort. Keep breathing. Switch hands at halfway.", area: "Forearms", gear: "Ball or towel", switchSides: true, switchCue: "Switch hands."),
             Exercise(name: "Handgrip squeeze", cue: "Same again: 30 seconds each hand at a steady, firm grip. Don't hold your breath.", area: "Forearms", gear: "Ball or towel", switchSides: true, switchCue: "Switch hands."),
+            Exercise(name: "Plank", cue: "Forearms down, elbows under your shoulders, a straight line from head to heels. Breathe steadily. Drop to your knees if you need to.", area: "Core"),
+            Exercise(name: "Plank", cue: "One more minute. Keep your hips level and keep breathing. Rest briefly and get back in if you need to.", area: "Core"),
         ],
         workMET: 4.0)
 

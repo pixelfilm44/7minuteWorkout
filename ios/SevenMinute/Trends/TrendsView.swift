@@ -9,6 +9,8 @@ struct TrendsView: View {
     @Environment(HealthStore.self) private var health
     @State private var range = 7
     @State private var showWeight = false
+    /// Target number of workout days per week.
+    @AppStorage("trends.weeklyGoal") private var weeklyGoal = 3
     @Query private var entries: [FoodEntry]
     @Query private var workouts: [WorkoutLog]
     @Query(sort: \WeightEntry.date) private var weights: [WeightEntry]
@@ -19,7 +21,8 @@ struct TrendsView: View {
     init() {
         let start = Date.now.startOfDay.adding(days: -29)
         _entries = Query(filter: #Predicate<FoodEntry> { $0.date >= start })
-        _workouts = Query(filter: #Predicate<WorkoutLog> { $0.date >= start })
+        let weeksStart = Calendar.current.dateInterval(of: .weekOfYear, for: .now)!.start.adding(days: -7 * (Self.weeksShown - 1))
+        _workouts = Query(filter: #Predicate<WorkoutLog> { $0.date >= weeksStart })
     }
 
     struct DayStat: Identifiable {
@@ -51,6 +54,7 @@ struct TrendsView: View {
                     .pickerStyle(.segmented)
 
                     statTiles
+                    weeklyWorkoutsCard
                     caloriesCard
                     macrosCard
                     if !shownStress.isEmpty {
@@ -92,6 +96,81 @@ struct TrendsView: View {
         .padding(.vertical, 12)
         .background(.background.secondary, in: RoundedRectangle(cornerRadius: 16))
         .accessibilityElement(children: .combine)
+    }
+
+    // MARK: Weekly workouts
+
+    static let weeksShown = 8
+
+    struct WeekStat: Identifiable {
+        var start: Date
+        var classic: Int
+        var isometric: Int
+        var any: Int
+        var id: Date { start }
+    }
+
+    /// Distinct days per week with each workout type, oldest week first, ending with this week.
+    private var weeks: [WeekStat] {
+        let cal = Calendar.current
+        let thisWeek = cal.dateInterval(of: .weekOfYear, for: .now)!.start
+        func daySet(_ id: String?, in week: Date) -> Int {
+            let end = week.adding(days: 7)
+            return Set(workouts.filter { $0.date >= week && $0.date < end && (id == nil || $0.workoutID == id) }
+                .map { $0.date.startOfDay }).count
+        }
+        return (0..<Self.weeksShown).reversed().map { back in
+            let start = thisWeek.adding(days: -7 * back)
+            return WeekStat(start: start, classic: daySet("classic", in: start),
+                            isometric: daySet("isometric", in: start), any: daySet(nil, in: start))
+        }
+    }
+
+    private var weeklyWorkoutsCard: some View {
+        let weeks = weeks
+        let current = weeks.last?.any ?? 0
+        let hit = weeks.dropLast().filter { $0.any >= weeklyGoal }.count
+        return Card {
+            HStack {
+                Text("Workout days").font(.headline)
+                Spacer()
+                Text("\(current) of \(weeklyGoal) this week")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(current >= weeklyGoal ? Color.done : .secondary)
+            }
+            Chart {
+                ForEach(weeks) { w in
+                    BarMark(x: .value("Week", w.start, unit: .weekOfYear), y: .value("Days", w.classic))
+                        .foregroundStyle(by: .value("Workout", "7-min"))
+                        .position(by: .value("Workout", "7-min"))
+                        .cornerRadius(3)
+                    BarMark(x: .value("Week", w.start, unit: .weekOfYear), y: .value("Days", w.isometric))
+                        .foregroundStyle(by: .value("Workout", "Isometric"))
+                        .position(by: .value("Workout", "Isometric"))
+                        .cornerRadius(3)
+                }
+                RuleMark(y: .value("Goal", weeklyGoal))
+                    .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                    .foregroundStyle(.secondary)
+                    .annotation(position: .top, alignment: .leading) {
+                        Text("Goal \(weeklyGoal)").font(.caption2).foregroundStyle(.secondary)
+                    }
+            }
+            .chartForegroundStyleScale(["7-min": Color.work, "Isometric": Color.rest])
+            .chartYScale(domain: 0...7)
+            .chartYAxis { AxisMarks(position: .leading, values: [0, 1, 2, 3, 4, 5, 6, 7]) }
+            .chartXAxis {
+                AxisMarks(values: .stride(by: .weekOfYear)) { _ in
+                    AxisValueLabel(format: .dateTime.month(.defaultDigits).day(), centered: true)
+                }
+            }
+            .chartLegend(position: .bottom, alignment: .leading)
+            .frame(height: 190)
+            Stepper("Goal: \(weeklyGoal) \(weeklyGoal == 1 ? "day" : "days") a week", value: $weeklyGoal, in: 1...7)
+            Text(hit == 0 ? "Bars show the days each week you did each workout, labeled by the week's first day."
+                          : "You hit your goal in \(hit) of the last \(weeks.count - 1) weeks.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
     }
 
     // MARK: Calories

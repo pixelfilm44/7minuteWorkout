@@ -31,11 +31,13 @@
 		E509FE110A7A6E5C327DA7C2 /* SevenMinuteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB5C9CBC080A3F024159A538 /* SevenMinuteApp.swift */; };
 		E984D030EEAD746EF9249E9E /* QuickAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32A68DF31D29FDF16B1BE459 /* QuickAddView.swift */; };
 		EF20EDB9D3FDDA1E9F3E6227 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A5196ED485B4105F8299924B /* Assets.xcassets */; };
+		F3A7D4F87E2C296AB8104CD8 /* Voice in Resources */ = {isa = PBXBuildFile; fileRef = 056938C17F4F3C12AAADBF93 /* Voice */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		032DC70C502ABFD8BAB79F5C /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
 		03D5106520E7550A534427C7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		056938C17F4F3C12AAADBF93 /* Voice */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Voice; path = SevenMinute/Resources/Voice; sourceTree = SOURCE_ROOT; };
 		0FE1CC12F4903045D66FEBA7 /* WorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutView.swift; sourceTree = "<group>"; };
 		2523D99B71BB4C82144B81F7 /* SevenMinute.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SevenMinute.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		32A68DF31D29FDF16B1BE459 /* QuickAddView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAddView.swift; sourceTree = "<group>"; };
@@ -82,6 +84,7 @@
 				87105C3E6D73D2E347F54056 /* Models */,
 				54AC55CF65081848529B0452 /* Nutrition */,
 				87A42A898403BCB0BA230BA5 /* Profile */,
+				D0C475277B85D8B6E6EF44C9 /* Resources */,
 				370E11A47D52FCDDEA8EC717 /* Services */,
 				8650FA1B1A4A375A747E05DA /* Shared */,
 				B7E4A5BEEA220DD423BB72D1 /* Today */,
@@ -177,6 +180,14 @@
 			path = Workout;
 			sourceTree = "<group>";
 		};
+		D0C475277B85D8B6E6EF44C9 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				056938C17F4F3C12AAADBF93 /* Voice */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		F99A2425181D47068688AA54 = {
 			isa = PBXGroup;
 			children = (
@@ -246,6 +257,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				EF20EDB9D3FDDA1E9F3E6227 /* Assets.xcassets in Resources */,
+				F3A7D4F87E2C296AB8104CD8 /* Voice in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

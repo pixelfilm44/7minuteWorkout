@@ -5,9 +5,19 @@ import AVFoundation
 final class Speaker {
     var voiceOn = true
     var beepOn = true
+    /// A system voice identifier; empty means the bundled natural (Kokoro) voice for the current workout.
     var voiceID = ""
+    /// Selects which workout's recorded voice to use.
+    var workoutID = "classic"
 
     private let synth = AVSpeechSynthesizer()
+    private var clipPlayer: AVAudioPlayer?
+    private static let manifest: [String: [String: String]] = {
+        guard let url = Bundle.main.url(forResource: "manifest", withExtension: "json", subdirectory: "Voice"),
+              let data = try? Data(contentsOf: url),
+              let m = try? JSONDecoder().decode([String: [String: String]].self, from: data) else { return [:] }
+        return m
+    }()
     private var tones: [String: AVAudioPlayer] = [:]
 
     func activate() {
@@ -18,16 +28,28 @@ final class Speaker {
 
     func deactivate() {
         synth.stopSpeaking(at: .immediate)
+        clipPlayer?.stop()
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
     func say(_ text: String, interrupt: Bool = false) {
         guard voiceOn else { return }
-        if interrupt { synth.stopSpeaking(at: .immediate) }
+        if interrupt { synth.stopSpeaking(at: .immediate); clipPlayer?.stop() }
+        if voiceID.isEmpty, let p = clip(for: text) {
+            clipPlayer = p
+            p.play()
+            return
+        }
         let u = AVSpeechUtterance(string: text)
         u.voice = AVSpeechSynthesisVoice(identifier: voiceID) ?? Self.defaultVoice
         u.prefersAssistiveTechnologySettings = false
         synth.speak(u)
+    }
+
+    private func clip(for text: String) -> AVAudioPlayer? {
+        guard let file = Self.manifest[workoutID]?[text],
+              let url = Bundle.main.url(forResource: file, withExtension: nil, subdirectory: "Voice") else { return nil }
+        return try? AVAudioPlayer(contentsOf: url)
     }
 
     func beep(_ freq: Double = 660, _ dur: Double = 0.12) {

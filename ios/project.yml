@@ -15,6 +15,9 @@ targets:
     platform: iOS
     sources:
       - path: SevenMinute
+        excludes: ["Resources/Voice/**"]
+      - path: SevenMinute/Resources/Voice
+        type: folder
     info:
       path: SevenMinute/Info.plist
       properties:
